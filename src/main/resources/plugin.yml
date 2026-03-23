@@ -1,0 +1,17 @@
+name: WsMessage
+version: '${version}'
+main: cn.xiuxius.mc.wsmessage.WsMessagePlugin
+api-version: '1.21'
+description: 接收 WebSocket 弹幕消息并广播到游戏内
+authors: [xiuxius]
+
+commands:
+  wsmessage:
+    description: WsMessage 管理指令
+    usage: /wsmessage <reload|status>
+    permission: wsmessage.admin
+
+permissions:
+  wsmessage.admin:
+    description: 管理 WsMessage 插件
+    default: op

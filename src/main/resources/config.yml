@@ -1,0 +1,29 @@
+# WsMessage 配置文件
+
+# WebSocket 服务端监听端口
+port: 8765
+
+# 认证 Token，客户端连接时需在请求头携带：Authorization: Bearer <token>
+token: "change-me-please"
+
+# 消息格式（支持颜色代码 & 和 MiniMessage 格式）
+# 可用占位符：{user} 用户名，{content} 消息内容，{gift} 礼物名，{count} 数量
+messages:
+  chat: "&b[弹幕] &f{user}&7: &f{content}"
+  gift: "&6[礼物] &f{user} &7送出了 &e{gift} x{count}"
+  like: "&c[点赞] &f{user} &7为主播点了赞"
+  member: "&a[进入] &f{user} &7进入了直播间"
+  social: "&d[关注] &f{user} &7关注了主播"
+
+# 消息提示音（留空则不播放，值为 Bukkit Sound 枚举名）
+sounds:
+  chat: "BLOCK_NOTE_BLOCK_PLING"
+  gift: "ENTITY_PLAYER_LEVELUP"
+
+# 启用/禁用各类消息
+enable:
+  chat: true
+  gift: true
+  like: false
+  member: false
+  social: false
