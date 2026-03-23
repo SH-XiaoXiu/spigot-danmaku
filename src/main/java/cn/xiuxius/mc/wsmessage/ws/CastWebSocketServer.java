@@ -1,33 +1,62 @@
 package cn.xiuxius.mc.wsmessage.ws;
 
 import cn.xiuxius.mc.wsmessage.WsMessagePlugin;
-import cn.xiuxius.mc.wsmessage.handler.MessageHandler;
+import cn.xiuxius.mc.wsmessage.api.MessageDispatcher;
+import cn.xiuxius.mc.wsmessage.api.MessageSource;
+import cn.xiuxius.mc.wsmessage.model.CastLiveInfo;
+import cn.xiuxius.mc.wsmessage.model.CastMessage;
+import cn.xiuxius.mc.wsmessage.model.CastMethod;
+import com.google.gson.Gson;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import org.java_websocket.WebSocket;
 import org.java_websocket.handshake.ClientHandshake;
 import org.java_websocket.server.WebSocketServer;
 
 import java.net.InetSocketAddress;
+import java.util.Map;
 
-public class CastWebSocketServer extends WebSocketServer {
+/**
+ * 基于 WebSocket 的弹幕消息来源实现。
+ * <p>
+ * 实现 {@link MessageSource}，负责：
+ * <ul>
+ *   <li>WebSocket 连接管理与 Token 认证</li>
+ *   <li>将原始 JSON 解析为 {@link CastMessage} / {@link CastLiveInfo}</li>
+ *   <li>将协议字符串适配为 {@link CastMethod} 枚举（来源层的实现细节）</li>
+ *   <li>通过 {@link MessageDispatcher} 分发解析后的模型</li>
+ * </ul>
+ */
+public class CastWebSocketServer extends WebSocketServer implements MessageSource {
+
+    private static final Gson GSON = new Gson();
+
+    private static final Map<String, CastMethod> METHOD_MAP = Map.of(
+            "WebcastChatMessage", CastMethod.CHAT,
+            "WebcastGiftMessage", CastMethod.GIFT,
+            "WebcastLikeMessage", CastMethod.LIKE,
+            "WebcastMemberMessage", CastMethod.MEMBER,
+            "WebcastSocialMessage", CastMethod.SOCIAL
+    );
 
     private final String token;
-    private final MessageHandler handler;
+    private final MessageDispatcher dispatcher;
     private final WsMessagePlugin plugin;
     private boolean started = false;
 
-    public CastWebSocketServer(int port, String token, WsMessagePlugin plugin) {
+    public CastWebSocketServer(int port, String token, WsMessagePlugin plugin, MessageDispatcher dispatcher) {
         super(new InetSocketAddress(port));
         this.token = token;
         this.plugin = plugin;
-        this.handler = new MessageHandler(plugin);
+        this.dispatcher = dispatcher;
         setReuseAddr(true);
     }
 
     @Override
     public void onOpen(WebSocket conn, ClientHandshake handshake) {
-        // Token 认证：从 URL query param 中读取 ?token=xxx
         if (token != null && !token.isEmpty()) {
-            String resource = handshake.getResourceDescriptor(); // e.g. "/?token=xxx"
+            String resource = handshake.getResourceDescriptor();
             String queryToken = parseTokenParam(resource);
             if (!token.equals(queryToken)) {
                 conn.close(4001, "Unauthorized");
@@ -59,11 +88,24 @@ public class CastWebSocketServer extends WebSocketServer {
     }
 
     @Override
-    public void onMessage(WebSocket conn, String message) {
-        if (message.startsWith("[")) {
-            handler.handle(message);
-        } else {
-            handler.handleLiveInfo(message);
+    public void onMessage(WebSocket conn, String raw) {
+        try {
+            if (raw.startsWith("[")) {
+                JsonArray arr = GSON.fromJson(raw, JsonArray.class);
+                for (JsonElement el : arr) {
+                    JsonObject obj = el.getAsJsonObject();
+                    CastMessage msg = GSON.fromJson(obj, CastMessage.class);
+                    String methodStr = obj.has("method") && !obj.get("method").isJsonNull()
+                            ? obj.get("method").getAsString() : null;
+                    msg.setMethod(methodStr != null ? METHOD_MAP.getOrDefault(methodStr, CastMethod.UNKNOWN) : CastMethod.UNKNOWN);
+                    dispatcher.dispatch(msg);
+                }
+            } else {
+                CastLiveInfo info = GSON.fromJson(raw, CastLiveInfo.class);
+                dispatcher.dispatchLiveInfo(info);
+            }
+        } catch (Exception e) {
+            plugin.getLogger().warning("消息解析失败: " + e.getMessage());
         }
     }
 
@@ -79,7 +121,8 @@ public class CastWebSocketServer extends WebSocketServer {
         plugin.getLogger().info("WS 服务端启动成功，端口: " + getPort());
     }
 
-    public boolean isStarted() {
+    @Override
+    public boolean isRunning() {
         return started;
     }
 }
