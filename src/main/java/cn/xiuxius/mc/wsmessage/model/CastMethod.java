@@ -30,5 +30,15 @@ public enum CastMethod {
     /**
      * 未知类型
      */
-    UNKNOWN
+    UNKNOWN;
+
+    public static CastMethod of(String method) {
+        for (CastMethod value : values()) {
+            if (value.name().equalsIgnoreCase(method)) {
+                return value;
+            }
+        }
+        return UNKNOWN;
+    }
+
 }
