@@ -1,1 +1,1 @@
-rootProject.name = "wsmessage"
+rootProject.name = "Spigot-DyDanmaku"

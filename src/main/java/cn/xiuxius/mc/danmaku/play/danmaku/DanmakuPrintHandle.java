@@ -1,9 +1,9 @@
-package cn.xiuxius.mc.wsmessage.handler;
+package cn.xiuxius.mc.danmaku.play.danmaku;
 
-import cn.xiuxius.mc.wsmessage.WsMessagePlugin;
-import cn.xiuxius.mc.wsmessage.api.MessageListener;
-import cn.xiuxius.mc.wsmessage.model.CastLiveInfo;
-import cn.xiuxius.mc.wsmessage.model.CastMessage;
+import cn.xiuxius.mc.danmaku.SpigotDanmaku;
+import cn.xiuxius.mc.danmaku.api.MessageListener;
+import cn.xiuxius.mc.danmaku.model.CastLiveInfo;
+import cn.xiuxius.mc.danmaku.model.CastMessage;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
@@ -17,13 +17,13 @@ import org.bukkit.entity.Player;
  * 读取配置模板、格式化消息、广播到服务器、播放提示音。
  * 不涉及任何原始数据解析和来源协议适配。
  */
-public class CastEventHandler implements MessageListener {
+public class DanmakuPrintHandle implements MessageListener {
 
     private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.legacyAmpersand();
 
-    private final WsMessagePlugin plugin;
+    private final SpigotDanmaku plugin;
 
-    public CastEventHandler(WsMessagePlugin plugin) {
+    public DanmakuPrintHandle(SpigotDanmaku plugin) {
         this.plugin = plugin;
     }
 

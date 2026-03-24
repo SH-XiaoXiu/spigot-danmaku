@@ -1,9 +1,9 @@
-name: WsMessage
+name: SpigotDanmaku
 version: '${version}'
 main: cn.xiuxius.mc.wsmessage.WsMessagePlugin
 api-version: '1.21'
-description: 接收 WebSocket 弹幕消息并广播到游戏内
-authors: [xiuxius]
+description: 接收抖音弹幕消息并广播到游戏内或触发互动
+authors: [XiaoXiu]
 
 commands:
   wsmessage:

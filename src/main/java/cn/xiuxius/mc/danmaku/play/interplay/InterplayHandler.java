@@ -1,9 +1,9 @@
-package cn.xiuxius.mc.wsmessage.play;
+package cn.xiuxius.mc.danmaku.play.interplay;
 
-import cn.xiuxius.mc.wsmessage.WsMessagePlugin;
-import cn.xiuxius.mc.wsmessage.api.MessageListener;
-import cn.xiuxius.mc.wsmessage.model.CastMessage;
-import cn.xiuxius.mc.wsmessage.model.CastMethod;
+import cn.xiuxius.mc.danmaku.SpigotDanmaku;
+import cn.xiuxius.mc.danmaku.api.MessageListener;
+import cn.xiuxius.mc.danmaku.model.CastMessage;
+import cn.xiuxius.mc.danmaku.model.CastMethod;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
@@ -12,12 +12,12 @@ import org.bukkit.entity.Player;
  * <p>
  * 监听 CHAT 和 GIFT 事件，匹配已注册的玩法并执行。
  */
-public class PlayHandler implements MessageListener {
+public class InterplayHandler implements MessageListener {
 
-    private final WsMessagePlugin plugin;
+    private final SpigotDanmaku plugin;
     private final PlayManager playManager;
 
-    public PlayHandler(WsMessagePlugin plugin, PlayManager playManager) {
+    public InterplayHandler(SpigotDanmaku plugin, PlayManager playManager) {
         this.plugin = plugin;
         this.playManager = playManager;
     }

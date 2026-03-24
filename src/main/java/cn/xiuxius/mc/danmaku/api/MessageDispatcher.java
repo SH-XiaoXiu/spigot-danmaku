@@ -1,9 +1,8 @@
-package cn.xiuxius.mc.wsmessage.api;
+package cn.xiuxius.mc.danmaku.api;
 
-import cn.xiuxius.mc.wsmessage.WsMessagePlugin;
-import cn.xiuxius.mc.wsmessage.model.CastLiveInfo;
-import cn.xiuxius.mc.wsmessage.model.CastMessage;
-import cn.xiuxius.mc.wsmessage.model.CastMethod;
+import cn.xiuxius.mc.danmaku.SpigotDanmaku;
+import cn.xiuxius.mc.danmaku.model.CastLiveInfo;
+import cn.xiuxius.mc.danmaku.model.CastMessage;
 import org.bukkit.Bukkit;
 
 import java.util.List;
@@ -17,10 +16,10 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * 监听器无需关心线程安全问题。
  */
 public class MessageDispatcher {
-    private final WsMessagePlugin plugin;
+    private final SpigotDanmaku plugin;
     private final List<MessageListener> listeners = new CopyOnWriteArrayList<>();
 
-    public MessageDispatcher(WsMessagePlugin plugin) {
+    public MessageDispatcher(SpigotDanmaku plugin) {
         this.plugin = plugin;
     }
 

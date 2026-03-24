@@ -1,7 +1,7 @@
-package cn.xiuxius.mc.wsmessage.api;
+package cn.xiuxius.mc.danmaku.api;
 
-import cn.xiuxius.mc.wsmessage.model.CastLiveInfo;
-import cn.xiuxius.mc.wsmessage.model.CastMessage;
+import cn.xiuxius.mc.danmaku.model.CastLiveInfo;
+import cn.xiuxius.mc.danmaku.model.CastMessage;
 
 /**
  * 消息事件监听器接口（观察者模式）。

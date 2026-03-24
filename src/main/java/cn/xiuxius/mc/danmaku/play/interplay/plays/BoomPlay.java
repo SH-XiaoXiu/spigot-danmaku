@@ -1,6 +1,9 @@
-package cn.xiuxius.mc.wsmessage.play;
+package cn.xiuxius.mc.danmaku.play.interplay.plays;
 
-import cn.xiuxius.mc.wsmessage.model.CastMessage;
+import cn.xiuxius.mc.danmaku.model.CastMessage;
+import cn.xiuxius.mc.danmaku.play.interplay.Play;
+import cn.xiuxius.mc.danmaku.play.interplay.PlayTrigger;
+import cn.xiuxius.mc.danmaku.play.interplay.PlayTriggerType;
 import org.bukkit.entity.Player;
 
 public class BoomPlay implements Play {

@@ -1,4 +1,4 @@
-package cn.xiuxius.mc.wsmessage.play;
+package cn.xiuxius.mc.danmaku.play.interplay;
 
 public enum PlayTriggerType {
     /** 弹幕指令触发（如弹幕内容为 /kill） */

@@ -1,4 +1,4 @@
-package cn.xiuxius.mc.wsmessage.play;
+package cn.xiuxius.mc.danmaku.play.interplay;
 
 import java.util.*;
 

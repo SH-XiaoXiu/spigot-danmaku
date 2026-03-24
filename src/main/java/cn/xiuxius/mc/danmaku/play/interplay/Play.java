@@ -1,6 +1,6 @@
-package cn.xiuxius.mc.wsmessage.play;
+package cn.xiuxius.mc.danmaku.play.interplay;
 
-import cn.xiuxius.mc.wsmessage.model.CastMessage;
+import cn.xiuxius.mc.danmaku.model.CastMessage;
 import org.bukkit.entity.Player;
 
 /**

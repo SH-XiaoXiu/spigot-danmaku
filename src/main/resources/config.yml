@@ -1,7 +1,7 @@
 # WsMessage 配置文件
 
 # 主播 Minecraft 用户名（玩法目标玩家）
-target-player: "A_XiaoXiu"
+target-player: "Yeoc"
 
 # WebSocket 服务端监听端口
 port: 8765

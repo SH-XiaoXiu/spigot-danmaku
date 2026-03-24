@@ -1,4 +1,4 @@
-package cn.xiuxius.mc.wsmessage.model;
+package cn.xiuxius.mc.danmaku.model;
 
 /**
  * 直播间信息。

@@ -1,9 +1,9 @@
-package cn.xiuxius.mc.wsmessage.model;
+package cn.xiuxius.mc.danmaku.model;
 
 /**
  * 统一直播消息模型。
  * <p>
- * 由来源实现层解析原始数据后构造，传递给 {@link cn.xiuxius.mc.wsmessage.api.MessageDispatcher} 分发。
+ * 由来源实现层解析原始数据后构造，传递给 {@link cn.xiuxius.mc.danmaku.api.MessageDispatcher} 分发。
  */
 public class CastMessage {
     private String id;

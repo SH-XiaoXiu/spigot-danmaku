@@ -1,4 +1,4 @@
-package cn.xiuxius.mc.wsmessage.api;
+package cn.xiuxius.mc.danmaku.api;
 
 /**
  * 消息来源接口。

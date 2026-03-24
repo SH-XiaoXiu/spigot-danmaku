@@ -1,11 +1,11 @@
-package cn.xiuxius.mc.wsmessage.ws;
+package cn.xiuxius.mc.danmaku.source;
 
-import cn.xiuxius.mc.wsmessage.WsMessagePlugin;
-import cn.xiuxius.mc.wsmessage.api.MessageDispatcher;
-import cn.xiuxius.mc.wsmessage.api.MessageSource;
-import cn.xiuxius.mc.wsmessage.model.CastLiveInfo;
-import cn.xiuxius.mc.wsmessage.model.CastMessage;
-import cn.xiuxius.mc.wsmessage.model.CastMethod;
+import cn.xiuxius.mc.danmaku.SpigotDanmaku;
+import cn.xiuxius.mc.danmaku.api.MessageDispatcher;
+import cn.xiuxius.mc.danmaku.api.MessageSource;
+import cn.xiuxius.mc.danmaku.model.CastLiveInfo;
+import cn.xiuxius.mc.danmaku.model.CastMessage;
+import cn.xiuxius.mc.danmaku.model.CastMethod;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -18,7 +18,7 @@ import java.net.InetSocketAddress;
 import java.util.Map;
 
 /**
- * 基于 WebSocket 的弹幕消息来源实现。
+ * <a href="https://github.com/skmcj/dycast"> 基于 DyCast的 WebSocket 推送来源实现。</a>
  * <p>
  * 实现 {@link MessageSource}，负责：
  * <ul>
@@ -28,7 +28,7 @@ import java.util.Map;
  *   <li>通过 {@link MessageDispatcher} 分发解析后的模型</li>
  * </ul>
  */
-public class CastWebSocketServer extends WebSocketServer implements MessageSource {
+public class DyCastServer extends WebSocketServer implements MessageSource {
 
     private static final Gson GSON = new Gson();
 
@@ -42,10 +42,10 @@ public class CastWebSocketServer extends WebSocketServer implements MessageSourc
 
     private final String token;
     private final MessageDispatcher dispatcher;
-    private final WsMessagePlugin plugin;
+    private final SpigotDanmaku plugin;
     private boolean started = false;
 
-    public CastWebSocketServer(int port, String token, WsMessagePlugin plugin, MessageDispatcher dispatcher) {
+    public DyCastServer(int port, String token, SpigotDanmaku plugin, MessageDispatcher dispatcher) {
         super(new InetSocketAddress(port));
         this.token = token;
         this.plugin = plugin;

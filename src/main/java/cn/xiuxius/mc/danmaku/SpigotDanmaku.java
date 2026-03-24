@@ -1,9 +1,12 @@
-package cn.xiuxius.mc.wsmessage;
+package cn.xiuxius.mc.danmaku;
 
-import cn.xiuxius.mc.wsmessage.api.MessageDispatcher;
-import cn.xiuxius.mc.wsmessage.handler.CastEventHandler;
-import cn.xiuxius.mc.wsmessage.play.*;
-import cn.xiuxius.mc.wsmessage.ws.CastWebSocketServer;
+import cn.xiuxius.mc.danmaku.api.MessageDispatcher;
+import cn.xiuxius.mc.danmaku.play.danmaku.DanmakuPrintHandle;
+import cn.xiuxius.mc.danmaku.play.interplay.*;
+import cn.xiuxius.mc.danmaku.play.interplay.plays.BoomPlay;
+import cn.xiuxius.mc.danmaku.play.interplay.plays.HeartAttackPlay;
+import cn.xiuxius.mc.danmaku.play.interplay.plays.KillPlay;
+import cn.xiuxius.mc.danmaku.source.DyCastServer;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -15,9 +18,9 @@ import org.jspecify.annotations.NonNull;
  * <p>
  * 组装层：创建 {@link MessageDispatcher}，注册处理器，启动消息来源。
  */
-public class WsMessagePlugin extends JavaPlugin {
+public class SpigotDanmaku extends JavaPlugin {
 
-    private CastWebSocketServer wsServer;
+    private DyCastServer wsServer;
     private MessageDispatcher dispatcher;
     private PlayManager playManager;
 
@@ -26,14 +29,14 @@ public class WsMessagePlugin extends JavaPlugin {
         saveDefaultConfig();
 
         dispatcher = new MessageDispatcher(this);
-        dispatcher.register(new CastEventHandler(this));
+        dispatcher.register(new DanmakuPrintHandle(this));
 
         playManager = createPlayManager();
-        dispatcher.register(new PlayHandler(this, playManager));
+        dispatcher.register(new InterplayHandler(this, playManager));
 
         int port = getConfig().getInt("port", 8765);
         String token = getConfig().getString("token", "");
-        wsServer = new CastWebSocketServer(port, token, this, dispatcher);
+        wsServer = new DyCastServer(port, token, this, dispatcher);
         wsServer.start();
 
         getLogger().info("WsMessage 已启动，监听端口 " + port);
@@ -79,12 +82,12 @@ public class WsMessagePlugin extends JavaPlugin {
                 stopWsServer();
                 reloadConfig();
                 dispatcher = new MessageDispatcher(this);
-                dispatcher.register(new CastEventHandler(this));
+                dispatcher.register(new DanmakuPrintHandle(this));
                 playManager = createPlayManager();
-                dispatcher.register(new PlayHandler(this, playManager));
+                dispatcher.register(new InterplayHandler(this, playManager));
                 int port = getConfig().getInt("port", 8765);
                 String token = getConfig().getString("token", "");
-                wsServer = new CastWebSocketServer(port, token, this, dispatcher);
+                wsServer = new DyCastServer(port, token, this, dispatcher);
                 wsServer.start();
                 sender.sendMessage("§aWsMessage 配置已重载，WS 服务已重启");
             }
